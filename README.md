@@ -1,147 +1,139 @@
-[README.md](https://github.com/user-attachments/files/35856037/README.md)
 # Asynchronous FIFO Design and Verification
 
-A SystemVerilog-based asynchronous FIFO design and functional
-verification project using QuestaSim 10.6c.
+A SystemVerilog-based asynchronous FIFO design and functional verification project using QuestaSim 10.6c.
 
-## Project Overview
+## 1. Project Overview
 
-This project focuses on the design and RTL-level functional verification
-of an asynchronous First-In First-Out (FIFO) buffer operating across two
-independent clock domains.
+This project implements and verifies an asynchronous First-In First-Out (FIFO) buffer operating across two independent clock domains.
 
-The design uses binary pointers for local memory addressing and
-Gray-coded pointers for clock-domain pointer synchronization. Two-stage
-synchronizers are used to transfer pointer information between the write
-and read clock domains. The verification environment includes directed
-test scenarios, a queue-based scoreboard, SystemVerilog assertions, and
-functional coverage.
+The design uses binary pointers for local memory addressing and Gray-coded pointers for clock-domain synchronization. Two-stage synchronizers are implemented to transfer pointer information between the write and read clock domains.
 
-The project follows an end-to-end digital design workflow:
+The project focuses on RTL design, asynchronous FIFO architecture, clock domain crossing (CDC), and functional verification using SystemVerilog.
 
-**Requirements Analysis → Technical Research → Architecture Design → RTL
-Implementation → Verification Planning → Simulation and Debugging →
-Design Review**
+## 2. Design Specifications
 
-## Design Specifications
+| Parameter | Configuration |
+|---|---|
+| FIFO Type | Asynchronous FIFO |
+| Data Width | 8 bits |
+| FIFO Depth | 16 entries |
+| Address Width | 4 bits |
+| Pointer Width | 5 bits |
+| Write Clock Period | 10 ns |
+| Read Clock Period | 14 ns |
+| Pointer Encoding | Binary + Gray Code |
+| CDC Synchronization | Two-stage Synchronizer |
+| Reset | Active-low asynchronous reset |
+| HDL | SystemVerilog |
+| Simulator | QuestaSim 10.6c |
 
-  Parameter                 Configuration
-  ------------------------- -------------------------------
-  FIFO type                 Asynchronous FIFO
-  Data width                8 bits
-  FIFO depth                16 entries
-  Address width             4 bits
-  Pointer width             5 bits
-  Write clock period        10 ns
-  Read clock period         14 ns
-  Pointer representation    Binary and Gray Code
-  Pointer synchronization   Two-stage synchronizers
-  Reset                     Active-low asynchronous reset
-  HDL                       SystemVerilog
-  Simulator                 QuestaSim 10.6c
+**Total Storage Capacity:** 16 × 8 = 128 bits.
 
-The configured storage capacity is 16 × 8 = **128 bits**. The write and
-read clocks have different periods to model independent clock domains.
+## 3. Architecture
 
-## Key Technical Topics
+The asynchronous FIFO consists of the following main components:
 
--   Asynchronous FIFO architecture
--   Clock Domain Crossing (CDC)
--   Binary and Gray-coded pointer management
--   Two-stage pointer synchronizers
--   FIFO full and empty detection
--   Pointer wrap-around
--   SystemVerilog RTL design
--   Scoreboard-based data checking
--   Assertion-based verification
--   Functional coverage
--   Simulation waveform analysis and debugging
+- Write Control Logic
+- Read Control Logic
+- FIFO Storage Memory
+- Binary and Gray Pointer Management
+- Cross-Clock-Domain Synchronizers
+- Full and Empty Detection Logic
 
-## Verification Environment
+The write and read operations are controlled independently by their respective clocks.
 
-The testbench is organized around the following elements:
+<!-- Add your architecture diagram here -->
+<!-- ![Asynchronous FIFO Architecture](docs/architecture.png) -->
 
-  -----------------------------------------------------------------------
-  Component                           Responsibility
-  ----------------------------------- -----------------------------------
-  Testbench                           Generates clocks, reset, and test
-                                      scenarios
+## 4. Key Technical Concepts
 
-  Driver tasks                        Issues FIFO write and read
-                                      operations
+- Asynchronous FIFO Architecture
+- Clock Domain Crossing (CDC)
+- Binary-to-Gray Code Conversion
+- Two-Stage Synchronization
+- FIFO Full and Empty Detection
+- Pointer Wrap-around
+- SystemVerilog RTL Design
 
-  Scoreboard                          Compares expected data with
-                                      observed read data
+## 5. Verification Environment
 
-  Assertions                          Checks selected design properties
+The verification environment is developed using SystemVerilog and includes:
 
-  Functional coverage                 Tracks selected stimulus and status
-                                      combinations
+| Component | Function |
+|---|---|
+| Testbench | Generates clocks, reset, and test scenarios |
+| Driver Tasks | Generates FIFO read and write operations |
+| Scoreboard | Compares expected and actual read data |
+| Assertions | Checks selected design properties |
+| Functional Coverage | Tracks selected stimulus and status combinations |
 
-  QuestaSim                           Compiles and simulates the RTL and
-                                      testbench
-  -----------------------------------------------------------------------
+## 6. Verification Scenarios
 
-Planned and implemented scenarios include reset, basic read/write, full
-and empty conditions, overflow and underflow attempts, partial traffic,
-pointer wrap-around, and randomized traffic. The detailed report records
-which checks have actually been completed and which remain future work.
+The testbench includes the following test scenarios:
 
-## Repository Structure
+- Reset verification
+- Basic write and read operations
+- FIFO full and empty detection
+- Overflow and underflow attempts
+- Partial read/write operations
+- Randomized traffic testing
+- Data ordering and integrity checking
 
-``` text
+Additional verification improvements include concurrent read/write testing, pointer wrap-around checks, and more comprehensive assertion coverage.
+
+## 7. Project Structure
+
+```text
 async_fifo_project/
+│
 ├── rtl/
 │   └── async_fifo.sv
+│
 ├── tb/
 │   ├── tb_async_fifo.sv
 │   ├── scoreboard.sv
 │   └── fifo_assertions.sv
+│
 ├── sim/
 │   └── Makefile
+│
 ├── results/
 │   ├── simulation.log
-│   └── waveform screenshots
+│   └── waveforms/
+│
 ├── docs/
-│   ├── Project_Report.md
-│   └── images/
+│   └── architecture.png
+│
 └── README.md
 ```
 
-## Project Report
+## 8. Simulation
 
-The complete technical analysis is available here:
+The project uses QuestaSim 10.6c for RTL compilation and functional simulation.
 
-**[Asynchronous FIFO Design and Verification --- Project
-Report](docs/Project_Report.md)**
+The simulation workflow includes:
 
-The report covers:
+1. Compile the RTL source files.
+2. Compile the scoreboard and assertion modules.
+3. Load the testbench.
+4. Run directed and randomized test scenarios.
+5. Inspect simulation logs and waveforms.
+6. Evaluate scoreboard results and functional coverage.
 
-1.  Project background, objectives, and requirements
-2.  Preliminary research and technical analysis
-3.  Architecture and design decisions
-4.  RTL implementation
-5.  Verification planning and testbench development
-6.  Simulation results and debugging
-7.  Design review, limitations, and improvements
-8.  Conclusion and future work
+## 9. Future Improvements
 
-## Scope and Limitations
+- Improve concurrent read/write verification.
+- Expand assertion-based verification.
+- Enhance functional coverage.
+- Add systematic pointer wrap-around testing.
+- Improve randomized test reproducibility.
+- Perform CDC analysis and review timing constraints.
+- Explore UVM-based verification.
 
-This project currently focuses on RTL design and functional simulation.
-Simulation results must be reported only after the corresponding tests
-have been run and reviewed.
+## 10. Scope and Limitations
 
-A successful RTL simulation does not by itself establish formal
-correctness, comprehensive CDC sign-off, timing sign-off, or correctness
-of a synthesized physical implementation. Those activities require
-additional tools, constraints, and verification evidence.
+This project focuses on RTL-level design and functional simulation.
 
-## Development Status
+Successful RTL simulation does not by itself establish formal correctness, comprehensive CDC sign-off, timing sign-off, or correctness of a synthesized physical implementation.
 
-The report distinguishes between: - **Implemented:** present in the
-current source code. - **Verified:** exercised in simulation and
-supported by recorded evidence. - **Planned:** identified as a follow-up
-task but not yet completed.
-
-See the project report for the detailed status and evidence checklist.
+Simulation results and verification status should be updated based on actual execution evidence.
