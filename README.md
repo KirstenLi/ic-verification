@@ -137,3 +137,30 @@ This project focuses on RTL-level design and functional simulation.
 Successful RTL simulation does not by itself establish formal correctness, comprehensive CDC sign-off, timing sign-off, or correctness of a synthesized physical implementation.
 
 Simulation results and verification status should be updated based on actual execution evidence.
+
+## Run in QuestaSim
+1. Open QuestaSim and change directory to this project's `sim` folder.
+2. Run `do run.do`.
+
+Equivalent commands:
+```tcl
+vlib work
+vlog -sv -f filelist.f
+vsim -gui work.tb_async_fifo
+add wave -r /*
+run -all
+```
+
+## Included tests
+- Reset state
+- Fill FIFO and check FULL
+- Attempt write while FULL
+- Drain FIFO and scoreboard data-order check
+- Check EMPTY and attempt read while EMPTY
+- Partial write/read/refill
+- Pseudo-random traffic
+- Basic assertions and functional coverage
+
+## Notes
+This is an educational example, not a production-qualified CDC design. The clocks run independently, but the stimulus tasks issue operations sequentially rather than implementing fully concurrent producer/consumer agents. Full/empty flags have synchronization latency. The design assumes a power-of-two DEPTH >= 4. For production use, study CDC constraints, synchronizer placement, reset-domain strategy, metastability analysis, and more extensive verification.
+
